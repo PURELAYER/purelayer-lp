@@ -217,24 +217,20 @@ details[open]>.acc-body{max-height:800px}
   .prod,.sec-edu,.acc{padding:72px 0}
 }
 
-/* ===== Story & 3-Line Clamp Expand ===== */
-.story-box{background:var(--ow);border:.5px solid var(--g2);border-radius:6px;padding:20px;margin-bottom:24px;--story-fade-bg:var(--ow)}
+/* ===== Story & 3-Line Clamp Replace ===== */
 .fv-desc-cnt{--story-fade-bg:var(--w)}
-.story-kicker{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);margin:0 0 6px}
-.story-title{font-family:var(--sf);font-size:16px;font-weight:500;color:var(--bk);letter-spacing:.04em;line-height:1.5;margin:0 0 12px}
-.story-summary{font-size:13px;font-weight:400;color:var(--g7);line-height:1.8;letter-spacing:.01em;margin:0}
-.story-summary p{margin:0 0 10px}
-.story-summary p:last-child{margin-bottom:0}
+.story-summary,.story-detail{font-size:13px;font-weight:400;color:var(--g7);line-height:1.8;letter-spacing:.01em;margin:0}
+.story-summary[hidden],.story-detail[hidden]{display:none}
+.story-summary p,.story-detail p{margin:0 0 10px}
+.story-summary p:last-child,.story-detail p:last-child{margin-bottom:0}
 .story-summary strong,.story-detail strong{color:var(--bk);font-weight:600}
 .story-list{padding-left:18px;margin:0 0 10px}
 .story-list:last-child{margin-bottom:0}
 .story-list li{font-size:13px;line-height:1.8;color:var(--g7);margin:2px 0}
 .story-summary.is-clamped{max-height:5.4em;overflow:hidden;position:relative}
+.story-summary.is-clamped p,.story-summary.is-clamped .story-list{margin-bottom:0}
+.story-summary.is-clamped .story-list li{margin:0}
 .story-summary.is-clamped.has-overflow::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.8em;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--story-fade-bg));pointer-events:none}
-.story-detail{margin-top:14px;padding-top:14px;border-top:.5px solid var(--g2);font-size:13px;font-weight:400;color:var(--g7);line-height:1.85;letter-spacing:.01em}
-.story-detail[hidden]{display:none}
-.story-detail p{margin:0 0 12px}
-.story-detail p:last-child{margin-bottom:0}
 .story-note{font-size:11px;color:var(--g5);line-height:1.6;letter-spacing:.02em}
 .story-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:4px 0;background:none;border:none;font-family:var(--ss);font-size:12px;font-weight:600;color:var(--bk);letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
 .story-toggle:hover{opacity:.7}
@@ -244,21 +240,20 @@ details[open]>.acc-body{max-height:800px}
 .story-toggle-icon::after{width:1px;height:10px;transform:translate(-50%,-50%)}
 .story-toggle[aria-expanded="true"] .story-toggle-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
 
-/* ===== Product Story Section ===== */
+/* ===== Brand Story Section ===== */
 .sec-story{background:var(--w);padding:56px 0;border-top:.5px solid var(--g2)}
 .sec-story-in{max-width:480px;margin:0 auto;padding:0 24px}
 .sec-story-kk{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);text-align:center;margin:0 0 8px}
-.sec-story-hd{font-family:var(--sf);font-size:19px;font-weight:500;text-align:center;letter-spacing:.06em;color:var(--bk);margin:0 0 28px}
-.sec-story .story-box{margin-bottom:0}
+.sec-story-hd{font-family:var(--sf);font-size:18px;font-weight:500;text-align:center;letter-spacing:.06em;line-height:1.6;color:var(--bk);margin:0 0 28px}
+.story-box{background:var(--ow);border:.5px solid var(--g2);border-radius:6px;padding:20px;--story-fade-bg:var(--ow)}
 @media(min-width:768px){
   .sec-story{padding:72px 0}
 }
 
-/* ===== Product Shipping Estimate (Dynamic) ===== */
-.prod-shipping{background:var(--ow);border:.5px solid var(--g2);border-radius:4px;padding:14px;margin-bottom:16px;text-align:center}
-.prod-shipping-label{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--g5);margin-bottom:4px}
-.prod-shipping-date{font-size:15px;font-weight:600;color:var(--bk);letter-spacing:.04em;line-height:1.5;margin:0 0 6px}
-.prod-shipping-note{font-size:11px;font-weight:400;color:var(--g5);line-height:1.6;margin:0}
+/* ===== Product Shipping Estimate (Static) ===== */
+.prod-shipping{background:var(--ow);border:.5px solid var(--g2);border-radius:4px;padding:12px 14px;margin-bottom:16px;text-align:center}
+.prod-shipping-label{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--g5);margin-bottom:4px}
+.prod-shipping-text{font-size:12px;font-weight:400;color:var(--g7);line-height:1.6;margin:0}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -317,56 +312,9 @@ details[open]>.acc-body{max-height:800px}
       </div>
     </div>
 
-    <!-- FV直下のブランドストーリー＆説明 -->
+    <!-- FV直下の説明3項目 -->
     <div class="fv-info fade" id="fv-info">
       <h1 class="fv-name">COCOSTLIYA</h1>
-
-      <!-- A. ブランドストーリー -->
-      <div class="story-box" data-story data-clamp="3">
-        <p class="story-kicker">BRAND STORY</p>
-        <h2 class="story-title">なぜ、PURELAYERをつくったのか</h2>
-
-        <div class="story-summary is-clamped">
-          <p><strong>香水は、自分をよく見せるためのもの。</strong><br>
-          <strong>でも、日常ではつけにくいと感じる人がいます。</strong></p>
-          <ul class="story-list">
-            <li>香りが強すぎるのは嫌</li>
-            <li>学校や職場では使いにくい</li>
-            <li>周りにどう思われるか、気になる</li>
-          </ul>
-          <p>自分のためにつけた香りが、人を遠ざけてしまうかもしれない。この矛盾をなくしたくて、PURELAYERは生まれました。</p>
-          <p>目指すのは、普段の日常をもう少し上品にすること。<br>
-          <strong>日常に、さりげない気品を。</strong></p>
-        </div>
-
-        <div class="story-detail" id="brand-story-detail" hidden>
-          <p><strong>香水を使いたいのに、日常では使いにくい。</strong></p>
-          <p>香水は本来、自分をより魅力的に見せたり、印象をよくしたりするためのものです。<br>
-          でも、香水に対してこんな気持ちを持つ人は少なくありません。</p>
-          <ul class="story-list">
-            <li>香水をつけたいけれど、香りが強すぎるのは嫌</li>
-            <li>学校や職場では、使いにくい</li>
-            <li>周囲に不快な思いをさせていないか心配</li>
-            <li>自分ではいい香りだと思っても、周りにどう思われるか気になる</li>
-          </ul>
-          <p><strong>印象をよくするためにつけた香水が、かえって人を遠ざけてしまうかもしれない。</strong><br>
-          香水には、そんな矛盾があります。</p>
-          <p>PURELAYERは、この矛盾をなくせる香水が必要だと考えて生まれたブランドです。</p>
-          <p>目指しているのは、特別な日のための香りではなく、<strong>普段の日常をもっと上品にする香り</strong>。<br>
-          たとえるなら、毎日使える、少し高級な柔軟剤のような存在です。ただし、柔軟剤やボディスプレーの香りをそのまま目指しているわけではありません。</p>
-          <p>日常に取り入れやすい清潔感と、香水らしい上品さ。<br>
-          その両方を大切にしながら、学校や職場、出かける前の身支度など、日常のいろいろな場面で使える香水をつくります。</p>
-          <p><strong>「香水をつけています」と主張するのではなく、近くにいるときに、ふといい香りがする。</strong><br>
-          そんなさりげない気品を、日常に。</p>
-        </div>
-
-        <button type="button" class="story-toggle" aria-expanded="false" aria-controls="brand-story-detail" data-closed-label="じっくり読む">
-          <span class="story-toggle-label">じっくり読む</span>
-          <span class="story-toggle-icon" aria-hidden="true"></span>
-        </button>
-      </div>
-
-      <!-- C. FV直下の説明2項目 -->
       <div class="fv-desc">
         <div class="fv-desc-list">
           <!-- ① どんな印象の香り？ -->
@@ -378,7 +326,7 @@ details[open]>.acc-body{max-height:800px}
                 <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
               </svg>
             </div>
-            <div class="fv-desc-cnt" data-story data-clamp="3">
+            <div class="fv-desc-cnt" data-story>
               <p class="fv-desc-title">どんな印象の香り？</p>
               <div class="story-summary is-clamped">
                 <p><strong>レモンのような爽やかさから、花のやわらかさ、清潔感のある余韻へ。</strong><br>
@@ -394,7 +342,7 @@ details[open]>.acc-body{max-height:800px}
                 <p>清潔感だけの香りでも、香水らしさだけの香りでもない。その間を目指した香りです。</p>
                 <p class="story-note">※香りの感じ方には個人差があります。</p>
               </div>
-              <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-impression-detail" data-closed-label="続きを読む">
+              <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-impression-detail">
                 <span class="story-toggle-label">続きを読む</span>
                 <span class="story-toggle-icon" aria-hidden="true"></span>
               </button>
@@ -409,7 +357,7 @@ details[open]>.acc-body{max-height:800px}
                 <circle cx="12" cy="7" r="4"/>
               </svg>
             </div>
-            <div class="fv-desc-cnt" data-story data-clamp="3">
+            <div class="fv-desc-cnt" data-story>
               <p class="fv-desc-title">どんな人・場面に向いている？</p>
               <div class="story-summary is-clamped">
                 <ul class="story-list">
@@ -433,7 +381,49 @@ details[open]>.acc-body{max-height:800px}
                 </ul>
                 <p>量や付ける場所で香り方は変わります。まずは手首に1プッシュから、ご自身の感覚に合わせて調整してみてください。</p>
               </div>
-              <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-scene-detail" data-closed-label="続きを読む">
+              <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-scene-detail">
+                <span class="story-toggle-label">続きを読む</span>
+                <span class="story-toggle-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ③ COCOSTLIYAという香り（商品ストーリー） -->
+          <div class="fv-desc-item">
+            <div class="fv-desc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="8" width="12" height="13" rx="2"/>
+                <rect x="9.5" y="4" width="5" height="4"/>
+                <line x1="12" y1="2" x2="12" y2="4"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+              </svg>
+            </div>
+            <div class="fv-desc-cnt" data-story>
+              <p class="fv-desc-title">COCOSTLIYAという香り</p>
+              <div class="story-summary is-clamped">
+                <p><strong>COCOSTLIYAは、「清潔感」と「香水らしい上品さ」を両立させたくてつくった一本。</strong></p>
+                <ul class="story-list">
+                  <li>清潔感だけを優先すると、香りが平坦に感じられることがある</li>
+                  <li>香水らしさを優先すると、日常では使いにくいことがある</li>
+                </ul>
+                <p>その間をねらって、柑橘の明るさ、花のやわらかさ、ムスクとアンバーの奥行きを重ねました。<br>
+                日常の中で、自然に印象をよくするための香水です。</p>
+              </div>
+              <div class="story-detail" id="fv-desc-product-story-detail" hidden>
+                <p><strong>COCOSTLIYAが目指したのは、「清潔感」と「上品さ」の両立です。</strong></p>
+                <p>日常で使う香りには、清潔感が欠かせません。<br>
+                一方で、清潔感だけを追うと、香水ならではの奥行きや上品さが物足りなく感じられることもあります。逆に、香水らしさを優先すると、学校や職場では使いにくくなってしまう。</p>
+                <p>COCOSTLIYAは、この両方を大切にするために、香りを3つの層で考えました。</p>
+                <p><strong>1. 始まりは、明るくて軽やかな柑橘</strong><br>
+                ベルガモットとマンダリン。第一印象を、重くせず爽やかにします。</p>
+                <p><strong>2. 中心は、やわらかな花とスパイス</strong><br>
+                ジャスミンとローズに、ほんの少しのスパイス。清潔感の中に、香水らしい表情を足します。</p>
+                <p><strong>3. 余韻は、あたたかさのあるベース</strong><br>
+                ムスクとアンバー、ウード。ふわりとした清潔な印象を保ちつつ、軽くなりすぎないよう奥行きを支えます。</p>
+                <p>そして、10mlアトマイザーと香水詰め替えキットが付属します。使う量を確かめながら、自分に合った香り方を見つけていただくためです。</p>
+                <p>「つけたい」と「気をつかう」の間にいる人が、日常の中で気負わず使える一本であること。それがCOCOSTLIYAの存在理由です。</p>
+              </div>
+              <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-product-story-detail">
                 <span class="story-toggle-label">続きを読む</span>
                 <span class="story-toggle-icon" aria-hidden="true"></span>
               </button>
@@ -443,6 +433,128 @@ details[open]>.acc-body{max-height:800px}
 
         <p class="fv-desc-note">※香りの感じ方には個人差があります。</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: PRODUCT SELECTION ===== -->
+  <section class="prod" id="section-product">
+    <div class="prod-in">
+      <p class="prod-kk">Select Size</p>
+      <h2 class="prod-hd">サイズを選ぶ</h2>
+      
+      <div class="vs" id="vs">
+        <!-- A：50ml単品（初期選択） -->
+        <label class="plan-label">
+          <input type="radio" name="v" value="50ml" class="vr" checked>
+          <div class="plan-card">
+            <div class="plan-header">
+              <div class="plan-badge-area">
+                <div class="plan-check">
+                  <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <span class="plan-name">50ml単品</span>
+              </div>
+              <span class="plan-qty">50ml × 1本</span>
+            </div>
+
+            <div class="plan-body">
+              <div class="plan-thumb">
+                <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/Sb637b07aaf754ed08a9ca0038f56b8e4G.webp?v=1793760843" alt="COCOSTLIYA 50ml" loading="lazy" width="120" height="120">
+              </div>
+              <div class="plan-meta">
+                <div class="plan-price">¥9,890</div>
+              </div>
+            </div>
+
+            <!-- 無料特典：アトマイザー ＋ 詰め替えキット -->
+            <div class="plan-benefits">
+              <div class="plan-benefits-title">無料特典：</div>
+              <div class="plan-benefits-list">
+                <div class="plan-benefit-item">
+                  <div class="plan-benefit-thumb">
+                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
+                  </div>
+                  <span class="plan-benefit-text">10mlアトマイザー</span>
+                </div>
+                <div class="plan-benefit-item">
+                  <div class="plan-benefit-thumb">
+                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
+                  </div>
+                  <span class="plan-benefit-text">香水詰め替えキット</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <!-- B：50ml 2本セット -->
+        <label class="plan-label">
+          <input type="radio" name="v" value="50ml×2本セット" class="vr">
+          <div class="plan-card">
+            <div class="plan-header">
+              <div class="plan-badge-area">
+                <div class="plan-check">
+                  <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <span class="plan-name">50ml 2本セット</span>
+              </div>
+              <span class="plan-qty">50ml × 2本</span>
+            </div>
+
+            <div class="plan-body">
+              <div class="plan-thumb">
+                <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/4C459B6E-9713-4299-9FAF-CBC73A75AA58.webp?v=1795014240" alt="COCOSTLIYA 50ml 2本セット" loading="lazy" width="120" height="120">
+              </div>
+              <div class="plan-meta">
+                <div class="plan-price">¥17,800</div>
+              </div>
+            </div>
+
+            <!-- 無料特典：アトマイザー ＋ 詰め替えキット ＋ 専用ポーチ -->
+            <div class="plan-benefits">
+              <div class="plan-benefits-title">無料特典：</div>
+              <div class="plan-benefits-list">
+                <div class="plan-benefit-item">
+                  <div class="plan-benefit-thumb">
+                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
+                  </div>
+                  <span class="plan-benefit-text">10mlアトマイザー</span>
+                </div>
+                <div class="plan-benefit-item">
+                  <div class="plan-benefit-thumb">
+                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
+                  </div>
+                  <span class="plan-benefit-text">香水詰め替えキット</span>
+                </div>
+                <div class="plan-benefit-item">
+                  <div class="plan-benefit-thumb">
+                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/image0675567.webp?v=1793845392" alt="専用ポーチ" loading="lazy" width="60" height="60">
+                  </div>
+                  <span class="plan-benefit-text">専用ポーチ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- 配送目安（静的表示） -->
+      <div class="prod-shipping">
+        <span class="prod-shipping-label">お届け目安</span>
+        <p class="prod-shipping-text">ご注文・決済確認後、5営業日以内に出荷／出荷後6〜18日程度でお届け</p>
+      </div>
+
+      <!-- 購入ボタン（初期表示は50ml単品の¥9,890） -->
+      <button type="button" class="cta" id="cta-main" aria-live="polite">
+        <span class="cta-default"><span>今すぐ購入する</span><span class="cta-sep"></span><span class="cta-p" id="cta-price">¥9,890</span></span>
+        <span class="cta-loading" aria-hidden="true"><span class="cta-spinner"></span><span>チェックアウトへ移動しています...</span></span>
+      </button>
+      <p class="cta-note">タップするとチェックアウト画面に進みます</p>
+      <div class="trust"><span>30日間返金保証</span><span class="dot"></span><span>送料無料</span><span class="dot"></span><span>PayPay・コンビニ決済対応</span></div>
     </div>
   </section>
 
@@ -557,163 +669,49 @@ details[open]>.acc-body{max-height:800px}
     </div>
   </section>
 
-  <!-- ===== SECTION 2: PRODUCT SELECTION ===== -->
-  <section class="prod" id="section-product">
-    <div class="prod-in">
-      <p class="prod-kk">Select Size</p>
-      <h2 class="prod-hd">サイズを選ぶ</h2>
-      
-      <div class="vs" id="vs">
-        <!-- A：50ml単品（初期選択） -->
-        <label class="plan-label">
-          <input type="radio" name="v" value="50ml" class="vr" checked>
-          <div class="plan-card">
-            <div class="plan-header">
-              <div class="plan-badge-area">
-                <div class="plan-check">
-                  <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </div>
-                <span class="plan-name">50ml単品</span>
-              </div>
-              <span class="plan-qty">50ml × 1本</span>
-            </div>
-
-            <div class="plan-body">
-              <div class="plan-thumb">
-                <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/Sb637b07aaf754ed08a9ca0038f56b8e4G.webp?v=1793760843" alt="COCOSTLIYA 50ml" loading="lazy" width="120" height="120">
-              </div>
-              <div class="plan-meta">
-                <div class="plan-price">¥9,890</div>
-              </div>
-            </div>
-
-            <!-- 無料特典：アトマイザー ＋ 詰め替えキット -->
-            <div class="plan-benefits">
-              <div class="plan-benefits-title">無料特典：</div>
-              <div class="plan-benefits-list">
-                <div class="plan-benefit-item">
-                  <div class="plan-benefit-thumb">
-                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
-                  </div>
-                  <span class="plan-benefit-text">10mlアトマイザー</span>
-                </div>
-                <div class="plan-benefit-item">
-                  <div class="plan-benefit-thumb">
-                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
-                  </div>
-                  <span class="plan-benefit-text">香水詰め替えキット</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </label>
-
-        <!-- B：50ml 2本セット -->
-        <label class="plan-label">
-          <input type="radio" name="v" value="50ml×2本セット" class="vr">
-          <div class="plan-card">
-            <div class="plan-header">
-              <div class="plan-badge-area">
-                <div class="plan-check">
-                  <svg class="plan-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </div>
-                <span class="plan-name">50ml 2本セット</span>
-              </div>
-              <span class="plan-qty">50ml × 2本</span>
-            </div>
-
-            <div class="plan-body">
-              <div class="plan-thumb">
-                <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/4C459B6E-9713-4299-9FAF-CBC73A75AA58.webp?v=1795014240" alt="COCOSTLIYA 50ml 2本セット" loading="lazy" width="120" height="120">
-              </div>
-              <div class="plan-meta">
-                <div class="plan-price">¥17,800</div>
-              </div>
-            </div>
-
-            <!-- 無料特典：アトマイザー ＋ 詰め替えキット ＋ 専用ポーチ -->
-            <div class="plan-benefits">
-              <div class="plan-benefits-title">無料特典：</div>
-              <div class="plan-benefits-list">
-                <div class="plan-benefit-item">
-                  <div class="plan-benefit-thumb">
-                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
-                  </div>
-                  <span class="plan-benefit-text">10mlアトマイザー</span>
-                </div>
-                <div class="plan-benefit-item">
-                  <div class="plan-benefit-thumb">
-                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
-                  </div>
-                  <span class="plan-benefit-text">香水詰め替えキット</span>
-                </div>
-                <div class="plan-benefit-item">
-                  <div class="plan-benefit-thumb">
-                    <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/image0675567.webp?v=1793845392" alt="専用ポーチ" loading="lazy" width="60" height="60">
-                  </div>
-                  <span class="plan-benefit-text">専用ポーチ</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </label>
-      </div>
-
-      <!-- 配送予定日（JST動的計算・土日除外概算） -->
-      <div class="prod-shipping" id="prod-shipping">
-        <span class="prod-shipping-label">お届け予定</span>
-        <p class="prod-shipping-date" id="shipping-estimate-range">5営業日以内に出荷／出荷後6〜18日程度でお届け</p>
-        <p class="prod-shipping-note">※本日ご注文・決済確認された場合の目安です。倉庫の休業日、配送状況、通関等により前後する場合があります。</p>
-      </div>
-
-      <!-- 購入ボタン（初期表示は50ml単品の¥9,890） -->
-      <button type="button" class="cta" id="cta-main" aria-live="polite">
-        <span class="cta-default"><span>今すぐ購入する</span><span class="cta-sep"></span><span class="cta-p" id="cta-price">¥9,890</span></span>
-        <span class="cta-loading" aria-hidden="true"><span class="cta-spinner"></span><span>チェックアウトへ移動しています...</span></span>
-      </button>
-      <p class="cta-note">タップするとチェックアウト画面に進みます</p>
-      <div class="trust"><span>30日間返金保証</span><span class="dot"></span><span>送料無料</span><span class="dot"></span><span>PayPay・コンビニ決済対応</span></div>
-    </div>
-  </section>
-
-  <!-- ===== B. SECTION: PRODUCT STORY（サイズ選択セクションの後ろ） ===== -->
-  <section class="sec-story" id="section-product-story">
+  <!-- ===== SECTION: BRAND STORY ===== -->
+  <section class="sec-story" id="section-brand-story">
     <div class="sec-story-in">
-      <p class="sec-story-kk">PRODUCT STORY</p>
-      <h2 class="sec-story-hd">COCOSTLIYAという香り</h2>
+      <p class="sec-story-kk">BRAND STORY</p>
+      <h2 class="sec-story-hd">香水は、自分をよく見せるためのもの。<br>でも、日常ではつけにくいと感じる人がいます。</h2>
 
       <div class="story-box" data-story>
-        <div class="story-summary">
-          <p><strong>Cocostliyaは、「清潔感」と「香水らしい上品さ」を両立させたくてつくった一本。</strong></p>
+        <div class="story-summary is-clamped">
+          <p><strong>香水は、自分をよく見せるためのもの。</strong><br>
+          <strong>でも、日常ではつけにくいと感じる人がいます。</strong></p>
           <ul class="story-list">
-            <li>清潔感だけを優先すると、香りが平坦に感じられることがある</li>
-            <li>香水らしさを優先すると、日常では使いにくいことがある</li>
+            <li>香りが強すぎるのは嫌</li>
+            <li>学校や職場では使いにくい</li>
+            <li>周りにどう思われるか、気になる</li>
           </ul>
-          <p>その間をねらって、柑橘の明るさ、花のやわらかさ、ムスクとアンバーの奥行きを重ねました。<br>
-          日常の中で、自然に印象をよくするための香水です。</p>
+          <p>自分のためにつけた香りが、人を遠ざけてしまうかもしれない。この矛盾をなくしたくて、PURELAYERは生まれました。</p>
+          <p>目指すのは、普段の日常をもう少し上品にすること。<br>
+          <strong>日常に、さりげない気品を。</strong></p>
         </div>
 
-        <div class="story-detail" id="product-story-detail" hidden>
-          <p><strong>Cocostliyaが目指したのは、「清潔感」と「上品さ」の両立です。</strong></p>
-          <p>日常で使う香りには、清潔感が欠かせません。<br>
-          一方で、清潔感だけを追うと、香水ならではの奥行きや上品さが物足りなく感じられることもあります。逆に、香水らしさを優先すると、学校や職場では使いにくくなってしまう。</p>
-          <p>Cocostliyaは、この両方を大切にするために、香りを3つの層で考えました。</p>
-          <p><strong>1. 始まりは、明るくて軽やかな柑橘</strong><br>
-          ベルガモットとマンダリン。第一印象を、重くせず爽やかにします。</p>
-          <p><strong>2. 中心は、やわらかな花とスパイス</strong><br>
-          ジャスミンとローズに、ほんの少しのスパイス。清潔感の中に、香水らしい表情を足します。</p>
-          <p><strong>3. 余韻は、あたたかさのあるベース</strong><br>
-          ムスクとアンバー、ウード。ふわりとした清潔な印象を保ちつつ、軽くなりすぎないよう奥行きを支えます。</p>
-          <p>そして、10mlアトマイザーと香水詰め替えキットが付属します。使う量を確かめながら、自分に合った香り方を見つけていただくためです。</p>
-          <p>「つけたい」と「気をつかう」の間にいる人が、日常の中で気負わず使える一本であること。それがCocostliyaの存在理由です。</p>
+        <div class="story-detail" id="brand-story-detail" hidden>
+          <p><strong>香水を使いたいのに、日常では使いにくい。</strong></p>
+          <p>香水は本来、自分をより魅力的に見せたり、印象をよくしたりするためのものです。<br>
+          でも、香水に対してこんな気持ちを持つ人は少なくありません。</p>
+          <ul class="story-list">
+            <li>香水をつけたいけれど、香りが強すぎるのは嫌</li>
+            <li>学校や職場では、使いにくい</li>
+            <li>周囲に不快な思いをさせていないか心配</li>
+            <li>自分ではいい香りだと思っても、周りにどう思われるか気になる</li>
+          </ul>
+          <p><strong>印象をよくするためにつけた香水が、かえって人を遠ざけてしまうかもしれない。</strong><br>
+          香水には、そんな矛盾があります。</p>
+          <p>PURELAYERは、この矛盾をなくせる香水が必要だと考えて生まれたブランドです。</p>
+          <p>目指しているのは、特別な日のための香りではなく、<strong>普段の日常をもっと上品にする香り</strong>。<br>
+          たとえるなら、毎日使える、少し高級な柔軟剤のような存在です。ただし、柔軟剤やボディスプレーの香りをそのまま目指しているわけではありません。</p>
+          <p>日常に取り入れやすい清潔感と、香水らしい上品さ。<br>
+          その両方を大切にしながら、学校や職場、出かける前の身支度など、日常のいろいろな場面で使える香水をつくります。</p>
+          <p><strong>「香水をつけています」と主張するのではなく、近くにいるときに、ふといい香りがする。</strong><br>
+          そんなさりげない気品を、日常に。</p>
         </div>
 
-        <button type="button" class="story-toggle" aria-expanded="false" aria-controls="product-story-detail" data-closed-label="じっくり読む">
-          <span class="story-toggle-label">じっくり読む</span>
+        <button type="button" class="story-toggle" aria-expanded="false" aria-controls="brand-story-detail">
+          <span class="story-toggle-label">続きを読む</span>
           <span class="story-toggle-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -1233,9 +1231,9 @@ details[open]>.acc-body{max-height:800px}
   window.addEventListener('touchstart', ld3rd, { once: true, passive: true });
   setTimeout(ld3rd, 5000);
 
-  /* ===== Story 2-Step Toggle & 3-Line Clamp ===== */
+  /* ===== Story 3-Line Clamp & Replace Toggle ===== */
   function updateClampOverflow() {
-    document.querySelectorAll('[data-story][data-clamp]').forEach(function(box) {
+    document.querySelectorAll('[data-story]').forEach(function(box) {
       var summary = box.querySelector('.story-summary');
       var btn = box.querySelector('.story-toggle');
       if (!summary || !btn) return;
@@ -1255,74 +1253,32 @@ details[open]>.acc-body{max-height:800px}
     var summary = box.querySelector('.story-summary');
     var detail = box.querySelector('.story-detail');
     var label = box.querySelector('.story-toggle-label');
-    var isClampedItem = box.hasAttribute('data-clamp');
-    if (!btn || !detail) return;
+    if (!btn || !summary || !detail) return;
 
     btn.addEventListener('click', function() {
       var isOpen = btn.getAttribute('aria-expanded') === 'true';
       var nextOpen = !isOpen;
-      var closedText = btn.getAttribute('data-closed-label') || 'じっくり読む';
 
       btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      summary.hidden = nextOpen;
       detail.hidden = !nextOpen;
 
-      if (isClampedItem && summary) {
-        summary.classList.toggle('is-clamped', !nextOpen);
-        if (!nextOpen) {
-          var hasOverflow = summary.scrollHeight > summary.clientHeight + 2;
-          summary.classList.toggle('has-overflow', hasOverflow);
-        } else {
-          summary.classList.remove('has-overflow');
-        }
+      if (!nextOpen) {
+        summary.classList.add('is-clamped');
+        var hasOverflow = summary.scrollHeight > summary.clientHeight + 2;
+        summary.classList.toggle('has-overflow', hasOverflow);
+      } else {
+        summary.classList.remove('has-overflow');
       }
 
       if (label) {
-        label.textContent = nextOpen ? '要点だけに戻す' : closedText;
+        label.textContent = nextOpen ? '閉じる' : '続きを読む';
       }
     });
   });
 
   updateClampOverflow();
   window.addEventListener('resize', updateClampOverflow);
-
-  /* ===== Dynamic Delivery Estimate (JST, Weekends Excluded) ===== */
-  (function updateDeliveryEstimate() {
-    var rangeEl = document.getElementById('shipping-estimate-range');
-    if (!rangeEl) return;
-
-    function addDaysUTC(date, days) {
-      var d = new Date(date.getTime());
-      d.setUTCDate(d.getUTCDate() + days);
-      return d;
-    }
-
-    function addBusinessDaysUTC(date, bizDays) {
-      var d = new Date(date.getTime());
-      var added = 0;
-      while (added < bizDays) {
-        d.setUTCDate(d.getUTCDate() + 1);
-        var day = d.getUTCDay();
-        if (day !== 0 && day !== 6) {
-          added++;
-        }
-      }
-      return d;
-    }
-
-    var now = new Date();
-    var jstMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000);
-    var jstNow = new Date(jstMs);
-    var jstBase = new Date(Date.UTC(jstNow.getFullYear(), jstNow.getMonth(), jstNow.getDate()));
-
-    var minShip = addBusinessDaysUTC(jstBase, 1);
-    var maxShip = addBusinessDaysUTC(jstBase, 5);
-    var minArrival = addDaysUTC(minShip, 6);
-    var maxArrival = addDaysUTC(maxShip, 18);
-
-    var minText = (minArrival.getUTCMonth() + 1) + '月' + minArrival.getUTCDate() + '日';
-    var maxText = (maxArrival.getUTCMonth() + 1) + '月' + maxArrival.getUTCDate() + '日';
-    rangeEl.textContent = minText + '〜' + maxText;
-  })();
 })();
 </script>
 </body>
