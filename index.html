@@ -250,10 +250,11 @@ details[open]>.acc-body{max-height:800px}
   .sec-story{padding:72px 0}
 }
 
-/* ===== Product Shipping Estimate (Static) ===== */
-.prod-shipping{background:var(--ow);border:.5px solid var(--g2);border-radius:4px;padding:12px 14px;margin-bottom:16px;text-align:center}
-.prod-shipping-label{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--g5);margin-bottom:4px}
-.prod-shipping-text{font-size:12px;font-weight:400;color:var(--g7);line-height:1.6;margin:0}
+/* ===== Product Shipping Estimate (Dynamic) ===== */
+.prod-shipping{background:var(--ow);border:.5px solid var(--g2);border-radius:4px;padding:14px;margin-bottom:16px;text-align:center}
+.prod-shipping-label{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--g5);margin-bottom:4px}
+.prod-shipping-date{font-size:15px;font-weight:600;color:var(--bk);letter-spacing:.04em;line-height:1.5;margin:0 0 6px}
+.prod-shipping-note{font-size:11px;font-weight:400;color:var(--g5);line-height:1.6;margin:0}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -388,7 +389,7 @@ details[open]>.acc-body{max-height:800px}
             </div>
           </div>
 
-          <!-- ③ COCOSTLIYAという香り（商品ストーリー） -->
+          <!-- ③ COCOSTLIYAの強み（商品ストーリー） -->
           <div class="fv-desc-item">
             <div class="fv-desc-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -542,10 +543,11 @@ details[open]>.acc-body{max-height:800px}
         </label>
       </div>
 
-      <!-- 配送目安（静的表示） -->
-      <div class="prod-shipping">
+      <!-- 配送予定日（JST動的計算・土日除外概算） -->
+      <div class="prod-shipping" id="prod-shipping">
         <span class="prod-shipping-label">お届け目安</span>
-        <p class="prod-shipping-text">ご注文・決済確認後、5営業日以内に出荷／出荷後6〜18日程度でお届け</p>
+        <p class="prod-shipping-date" id="shipping-estimate-range">5営業日以内に出荷／出荷後6〜18日程度でお届け</p>
+        <p class="prod-shipping-note">※本日ご注文・決済確認された場合の目安です。倉庫の休業日、配送状況、通関等により前後する場合があります。</p>
       </div>
 
       <!-- 購入ボタン（初期表示は50ml単品の¥9,890） -->
@@ -1279,6 +1281,45 @@ details[open]>.acc-body{max-height:800px}
 
   updateClampOverflow();
   window.addEventListener('resize', updateClampOverflow);
+
+  /* ===== Dynamic Delivery Estimate (JST, Weekends Excluded) ===== */
+  (function updateDeliveryEstimate() {
+    var rangeEl = document.getElementById('shipping-estimate-range');
+    if (!rangeEl) return;
+
+    function addDaysUTC(date, days) {
+      var d = new Date(date.getTime());
+      d.setUTCDate(d.getUTCDate() + days);
+      return d;
+    }
+
+    function addBusinessDaysUTC(date, bizDays) {
+      var d = new Date(date.getTime());
+      var added = 0;
+      while (added < bizDays) {
+        d.setUTCDate(d.getUTCDate() + 1);
+        var day = d.getUTCDay();
+        if (day !== 0 && day !== 6) {
+          added++;
+        }
+      }
+      return d;
+    }
+
+    var now = new Date();
+    var jstMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000);
+    var jstNow = new Date(jstMs);
+    var jstBase = new Date(Date.UTC(jstNow.getFullYear(), jstNow.getMonth(), jstNow.getDate()));
+
+    var minShip = addBusinessDaysUTC(jstBase, 1);
+    var maxShip = addBusinessDaysUTC(jstBase, 5);
+    var minArrival = addDaysUTC(minShip, 6);
+    var maxArrival = addDaysUTC(maxShip, 18);
+
+    var minText = (minArrival.getUTCMonth() + 1) + '月' + minArrival.getUTCDate() + '日';
+    var maxText = (maxArrival.getUTCMonth() + 1) + '月' + maxArrival.getUTCDate() + '日';
+    rangeEl.textContent = minText + '〜' + maxText;
+  })();
 })();
 </script>
 </body>
