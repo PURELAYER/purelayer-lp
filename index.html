@@ -216,6 +216,40 @@ details[open]>.acc-body{max-height:800px}
   .info-item{flex:1}
   .prod,.sec-edu,.acc{padding:72px 0}
 }
+
+/* ===== Story Block (2-Step Expand) ===== */
+.story-box{background:var(--ow);border:.5px solid var(--g2);border-radius:6px;padding:20px;margin-bottom:24px}
+.story-kicker{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);margin:0 0 6px}
+.story-title{font-family:var(--sf);font-size:16px;font-weight:500;color:var(--bk);letter-spacing:.04em;line-height:1.5;margin:0 0 12px}
+.story-summary{font-size:13px;font-weight:400;color:var(--g7);line-height:1.85;letter-spacing:.01em;margin:0}
+.story-detail{margin-top:14px;padding-top:14px;border-top:.5px solid var(--g2)}
+.story-detail[hidden]{display:none}
+.story-detail p{font-size:13px;font-weight:400;color:var(--g7);line-height:1.85;letter-spacing:.01em;margin:0 0 12px}
+.story-detail p:last-child{margin-bottom:0}
+.story-detail strong{color:var(--bk);font-weight:600}
+.story-note{font-size:11px;color:var(--g5);line-height:1.6;letter-spacing:.02em}
+.story-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;background:none;border:none;font-family:var(--ss);font-size:12px;font-weight:600;color:var(--bk);letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.story-toggle:hover{opacity:.7}
+.story-toggle-icon{position:relative;width:10px;height:10px;flex-shrink:0}
+.story-toggle-icon::before,.story-toggle-icon::after{content:'';position:absolute;top:50%;left:50%;background:var(--bk);transition:transform .2s,opacity .2s}
+.story-toggle-icon::before{width:10px;height:1px;transform:translate(-50%,-50%)}
+.story-toggle-icon::after{width:1px;height:10px;transform:translate(-50%,-50%)}
+.story-toggle[aria-expanded="true"] .story-toggle-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+
+/* ===== Product Story Section ===== */
+.sec-story{background:var(--w);padding:56px 0;border-top:.5px solid var(--g2)}
+.sec-story-in{max-width:480px;margin:0 auto;padding:0 24px}
+.sec-story-kk{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);text-align:center;margin:0 0 8px}
+.sec-story-hd{font-family:var(--sf);font-size:19px;font-weight:500;text-align:center;letter-spacing:.06em;color:var(--bk);margin:0 0 28px}
+.sec-story .story-box{margin-bottom:0}
+@media(min-width:768px){
+  .sec-story{padding:72px 0}
+}
+
+/* ===== Product Shipping Estimate ===== */
+.prod-shipping{background:var(--ow);border:.5px solid var(--g2);border-radius:4px;padding:12px 14px;margin-bottom:16px;text-align:center}
+.prod-shipping-label{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--g5);margin-bottom:4px}
+.prod-shipping-text{font-size:12px;font-weight:400;color:var(--g7);line-height:1.6;margin:0}
 </style>
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
@@ -274,9 +308,31 @@ details[open]>.acc-body{max-height:800px}
       </div>
     </div>
 
-    <!-- FV直下の3つの説明 -->
+    <!-- FV直下のブランドストーリー＆説明 -->
     <div class="fv-info fade" id="fv-info">
       <h1 class="fv-name">COCOSTLIYA</h1>
+
+      <!-- ブランドストーリー（2段階表示） -->
+      <div class="story-box" data-story>
+        <p class="story-kicker">BRAND STORY</p>
+        <h2 class="story-title">なぜ、PURELAYERをつくったのか</h2>
+        <p class="story-summary">
+          香水を使いたいけれど、周囲に気をつかって日常では使いにくい——そんな矛盾に向き合うことからPURELAYERは生まれました。私たちがブランドとして目指しているのは、「普段使いできる、少し高級な柔軟剤」を思わせる清潔感と、香水らしい上品さが調和した世界観です。実際の香り立ちや感じ方には個人差がありますが、日常にさりげない気品を添える存在であることを理念として掲げています。
+        </p>
+
+        <div class="story-detail" id="brand-story-detail" hidden>
+          <p>香水は、本来「自分の印象を整え、心地よく過ごすため」にまとうもの。けれど実際には、「香りが強すぎて仕事や食事の場で使いにくい」「周囲に不快感を与えないか気になる」と、日常使いをためらう方も少なくありません。</p>
+          <p>PURELAYERは、そうした日常の迷いに向き合うために立ち上げました。私たちがブランドとして目指しているイメージは、「普段使いできる、少し高級な柔軟剤」のような親しみやすい清潔感と、近づいたときにふと香り立つような、さりげない品のある佇まいです。</p>
+          <p>ただし、柔軟剤やボディスプレーそのものを再現したいわけではなく、香水ならではの奥行きや上品さも大切にしたいと考えています。これらはあくまでブランドが目指す方向性であり、実際の香りの感じ方には個人差がありますが、日々の身支度に気負わず取り入れられる香りを提案していくこと——それがPURELAYERの考え方です。</p>
+        </div>
+
+        <button type="button" class="story-toggle" aria-expanded="false" aria-controls="brand-story-detail">
+          <span class="story-toggle-label">じっくり読む</span>
+          <span class="story-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- FV直下の2つの説明 -->
       <div class="fv-desc">
         <div class="fv-desc-list">
           <!-- ① どんな印象の香り？ -->
@@ -290,7 +346,7 @@ details[open]>.acc-body{max-height:800px}
             </div>
             <div class="fv-desc-cnt">
               <p class="fv-desc-title">どんな印象の香り？</p>
-              <p class="fv-desc-body">檸檬のような爽やかさから始まり、花の香り、洗いたての服を連想する清潔感へ。やわらかな香りの奥に、アンバーのあたたかさも感じられる構成です。</p>
+              <p class="fv-desc-body">仕入先から提供されている香料構成では、ベルガモットやマンダリンの柑橘系から始まり、ジャスミンやローズなどのフローラル系とスパイスを経て、ムスクやアンバー、ウードへと移り変わる構成となっています。柑橘から花々、そしてムスクやアンバーへと続くこの構成をもとに、清潔感と上品さを目指した香りとして企画しています。</p>
             </div>
           </div>
 
@@ -304,20 +360,7 @@ details[open]>.acc-body{max-height:800px}
             </div>
             <div class="fv-desc-cnt">
               <p class="fv-desc-title">どんな人・場面に向いている？</p>
-              <p class="fv-desc-body">はじめて香水を使う方や、仕事前・お出かけ前の身支度に、香りを取り入れてみたい方に。</p>
-            </div>
-          </div>
-
-          <!-- ③ 使うときに不安なことは？ -->
-          <div class="fv-desc-item">
-            <div class="fv-desc-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-              </svg>
-            </div>
-            <div class="fv-desc-cnt">
-              <p class="fv-desc-title">使うときに不安なことは？</p>
-              <p class="fv-desc-body">まずは手首に1プッシュ。一般的な目安として、10〜20cmほど離してスプレーし、香り方を確かめながら量を調整してください。</p>
+              <p class="fv-desc-body">はじめて香水を使う方や、仕事前・お出かけ前の身支度に香りを取り入れてみたい方に向けたコンセプトで展開しています。柑橘やフローラル、ムスクを組み合わせた構成をもとに、日常の場面でも使いやすい方向性を目指していますが、香り立ちや周囲での感じ方には使用環境や個人差があります。</p>
             </div>
           </div>
         </div>
@@ -438,6 +481,40 @@ details[open]>.acc-body{max-height:800px}
     </div>
   </section>
 
+  <!-- ===== SECTION: PRODUCT STORY ===== -->
+  <section class="sec-story" id="section-product-story">
+    <div class="sec-story-in">
+      <p class="sec-story-kk">Product Story</p>
+      <h2 class="sec-story-hd">COCOSTLIYAという香り</h2>
+
+      <div class="story-box" data-story>
+        <p class="story-summary">
+          COCOSTLIYAは、PURELAYERが目指す「清潔感」と「香水らしい上品さ」の両立というコンセプトのもとで展開しているオードパルファムです。仕入先から提供されている香料構成（トップ：ベルガモット・マンダリン／ミドル：ジャスミン・ローズ・スパイス／ベース：ムスク・アンバー・ウード）に基づき、始まり・中心・余韻の3段階で香りが変化する構成となっています。
+        </p>
+
+        <div class="story-detail" id="product-story-detail" hidden>
+          <p>香水は時間とともに立ち上がる香りが変化するため、COCOSTLIYAは仕入先から提供されている以下の香料構成（トップ・ミドル・ベース）で構成されています。</p>
+
+          <p><strong>始まり（トップノート）：ベルガモット、マンダリン</strong><br>
+          柑橘系に分類されるベルガモットとマンダリンが、最初の香りとして構成されています。</p>
+
+          <p><strong>中心（ミドルノート）：ジャスミン、ローズ、スパイス</strong><br>
+          続いて、ジャスミンやローズといったフローラル系の香料に、スパイスが組み合わされています。</p>
+
+          <p><strong>余韻（ベースノート）：ムスク、アンバー、ウード</strong><br>
+          最後の香りとして、ムスク、アンバー、ウードが配合されています。</p>
+
+          <p class="story-note">※上記は仕入先から提供された香料構成に基づく情報です。実際の香り方や印象、持続時間の感じ方には、つける量や体調・気温・湿度などによって個人差があります。</p>
+        </div>
+
+        <button type="button" class="story-toggle" aria-expanded="false" aria-controls="product-story-detail">
+          <span class="story-toggle-label">じっくり読む</span>
+          <span class="story-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== SECTION 2: PRODUCT SELECTION ===== -->
   <section class="prod" id="section-product">
     <div class="prod-in">
@@ -544,6 +621,12 @@ details[open]>.acc-body{max-height:800px}
         </label>
       </div>
 
+      <!-- 配送目安（静的表示） -->
+      <div class="prod-shipping">
+        <span class="prod-shipping-label">お届け目安</span>
+        <p class="prod-shipping-text">ご注文・決済確認後、5営業日以内に出荷／出荷後6〜18日程度でお届け</p>
+      </div>
+
       <!-- 購入ボタン（初期表示は50ml単品の¥9,890） -->
       <button type="button" class="cta" id="cta-main" aria-live="polite">
         <span class="cta-default"><span>今すぐ購入する</span><span class="cta-sep"></span><span class="cta-p" id="cta-price">¥9,890</span></span>
@@ -608,6 +691,21 @@ details[open]>.acc-body{max-height:800px}
             <h3 class="edu-title">「オードパルファム（EDP）」って何？</h3>
           </div>
           <p class="edu-body">香水は、香料の濃度によって『パルファム』『オードパルファム』『オードトワレ』などに分類されます。EDPはオードトワレより濃度が高いとされることが多い分類ですが、強さや持続時間は香料の種類や配合によっても変わるため、表記だけでは決まりません。PURELAYERはEDPとして販売しています。</p>
+        </div>
+
+        <hr class="edu-sep">
+
+        <!-- ④ 使うときに不安なことは？（FV直下から統合） -->
+        <div class="edu-item">
+          <div class="edu-header">
+            <div class="edu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3 class="edu-title">使うときに不安なことは？</h3>
+          </div>
+          <p class="edu-body">香りの強さや肌への合い方が不安な場合は、使い始めは少量から試していただき、ご自身の周囲での香り方を確かめながら量を調整していただくことをおすすめします。<br>なお、顔や粘膜、皮膚が敏感な部位への直接の使用や、衣類・革製品などシミの原因になりやすいものへの噴霧はお控えください。詳しい使用上の注意や成分確認の状況、返品・返金窓口については、下の「購入前のご確認」でもご案内しています。</p>
         </div>
       </div>
 
@@ -1051,6 +1149,24 @@ details[open]>.acc-body{max-height:800px}
   window.addEventListener('mousemove', ld3rd, { once: true, passive: true });
   window.addEventListener('touchstart', ld3rd, { once: true, passive: true });
   setTimeout(ld3rd, 5000);
+
+  /* ===== Story 2-Step Toggle ===== */
+  document.querySelectorAll('[data-story]').forEach(function(box) {
+    var btn = box.querySelector('.story-toggle');
+    var detail = box.querySelector('.story-detail');
+    var label = box.querySelector('.story-toggle-label');
+    if (!btn || !detail) return;
+
+    btn.addEventListener('click', function() {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      var nextOpen = !isOpen;
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      detail.hidden = !nextOpen;
+      if (label) {
+        label.textContent = nextOpen ? '要点だけに戻す' : 'じっくり読む';
+      }
+    });
+  });
 })();
 </script>
 </body>
