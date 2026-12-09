@@ -106,20 +106,23 @@
 
 .plan-benefits{
   border-top:.5px solid var(--g2);
-  padding-top:10px;
+  padding-top:12px;
   margin-top:4px;
 }
-.plan-benefits-title{font-size:11px;font-weight:600;color:var(--g7);letter-spacing:.02em;margin-bottom:6px}
-.plan-benefits-list{display:flex;gap:12px;flex-wrap:wrap}
-.plan-benefit-item{display:flex;align-items:center;gap:6px}
+.plan-benefits-title{font-size:11px;font-weight:600;color:var(--g7);letter-spacing:.02em;margin-bottom:8px}
+.plan-benefits-list{display:flex;flex-direction:column;gap:8px}
+.plan-benefit-item{display:flex;align-items:flex-start;gap:10px}
 .plan-benefit-thumb{
   width:32px;height:32px;border-radius:3px;
   background:var(--w);border:.5px solid var(--g2);
   flex-shrink:0;overflow:hidden;
   display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
 }
 .plan-benefit-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.plan-benefit-text{font-size:11px;font-weight:400;color:var(--g7);line-height:1.3}
+.plan-benefit-info{flex:1;min-width:0}
+.plan-benefit-name{display:block;font-size:12px;font-weight:600;color:var(--bk);line-height:1.4;margin-bottom:2px}
+.plan-benefit-desc{display:block;font-size:11px;font-weight:400;color:var(--g5);line-height:1.5}
 
 .cta{display:flex;justify-content:center;align-items:center;gap:12px;width:100%;padding:18px;background:var(--bk);color:#fff;border:none;font-family:var(--ss);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;margin-bottom:8px}
 .cta:active{opacity:.85}
@@ -217,20 +220,16 @@ details[open]>.acc-body{max-height:800px}
   .prod,.sec-edu,.acc{padding:72px 0}
 }
 
-/* ===== Story & 3-Line Clamp Replace ===== */
-.fv-desc-cnt{--story-fade-bg:var(--w)}
-.story-summary,.story-detail{font-size:13px;font-weight:400;color:var(--g7);line-height:1.8;letter-spacing:.01em;margin:0}
-.story-summary[hidden],.story-detail[hidden]{display:none}
-.story-summary p,.story-detail p{margin:0 0 10px}
+/* ===== Story & Expand ===== */
+.story-summary,.story-detail{font-size:13px;font-weight:400;color:var(--g7);line-height:1.85;letter-spacing:.01em;margin:0}
+.story-detail{margin-top:12px}
+.story-detail[hidden]{display:none}
+.story-summary p,.story-detail p{margin:0 0 12px}
 .story-summary p:last-child,.story-detail p:last-child{margin-bottom:0}
 .story-summary strong,.story-detail strong{color:var(--bk);font-weight:600}
-.story-list{padding-left:18px;margin:0 0 10px}
+.story-list{padding-left:18px;margin:0 0 12px}
 .story-list:last-child{margin-bottom:0}
-.story-list li{font-size:13px;line-height:1.8;color:var(--g7);margin:2px 0}
-.story-summary.is-clamped{max-height:5.4em;overflow:hidden;position:relative}
-.story-summary.is-clamped p,.story-summary.is-clamped .story-list{margin-bottom:0}
-.story-summary.is-clamped .story-list li{margin:0}
-.story-summary.is-clamped.has-overflow::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.8em;background:linear-gradient(to bottom,rgba(255,255,255,0),var(--story-fade-bg));pointer-events:none}
+.story-list li{font-size:13px;line-height:1.85;color:var(--g7);margin:2px 0}
 .story-note{font-size:11px;color:var(--g5);line-height:1.6;letter-spacing:.02em}
 .story-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:4px 0;background:none;border:none;font-family:var(--ss);font-size:12px;font-weight:600;color:var(--bk);letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
 .story-toggle:hover{opacity:.7}
@@ -245,7 +244,7 @@ details[open]>.acc-body{max-height:800px}
 .sec-story-in{max-width:480px;margin:0 auto;padding:0 24px}
 .sec-story-kk{font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);text-align:center;margin:0 0 8px}
 .sec-story-hd{font-family:var(--sf);font-size:18px;font-weight:500;text-align:center;letter-spacing:.06em;line-height:1.6;color:var(--bk);margin:0 0 28px}
-.story-box{background:var(--ow);border:.5px solid var(--g2);border-radius:6px;padding:20px;--story-fade-bg:var(--ow)}
+.story-box{background:var(--ow);border:.5px solid var(--g2);border-radius:6px;padding:20px}
 @media(min-width:768px){
   .sec-story{padding:72px 0}
 }
@@ -318,7 +317,7 @@ details[open]>.acc-body{max-height:800px}
       <h1 class="fv-name">COCOSTLIYA - EAU DE PARFUM</h1>
       <div class="fv-desc">
         <div class="fv-desc-list">
-          <!-- ① どんな印象の香り？ -->
+          <!-- ① 顧客の悩みと得られる価値（Outcome） -->
           <div class="fv-desc-item">
             <div class="fv-desc-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -329,19 +328,21 @@ details[open]>.acc-body{max-height:800px}
             </div>
             <div class="fv-desc-cnt" data-story>
               <p class="fv-desc-title">どんな印象の香り？</p>
-              <div class="story-summary is-clamped">
-                <p><strong>レモンのような爽やかさから、花のやわらかさ、清潔感のある余韻へ。</strong><br>
-                奥にはアンバーとウードのあたたかさ。軽やかなだけで終わらない、上品な香りです。</p>
+              <div class="story-summary">
+                <p><strong>香水は使ってみたい。でも、日常でつけるのはためらう。</strong><br>
+                COCOSTLIYAは、<strong>柔軟剤のような清潔感が好きな人</strong>が、<strong>香水らしい上品さ</strong>まで楽しめる一本を目指しました。</p>
               </div>
               <div class="story-detail" id="fv-desc-impression-detail" hidden>
-                <p><strong>つけた瞬間は、明るい柑橘。</strong><br>
-                ベルガモットとマンダリンが、爽やかに立ち上がります。</p>
-                <p><strong>そのあと、花とスパイスがやわらかく広がります。</strong><br>
-                ジャスミンとローズが、清潔な印象に香水らしい表情を添えます。</p>
-                <p><strong>最後は、ムスクとアンバー、ウードの余韻へ。</strong><br>
-                洗いたての服を思わせるやわらかさの奥に、あたたかさと深みが感じられる構成です。</p>
-                <p>清潔感だけの香りでも、香水らしさだけの香りでもない。その間を目指した香りです。</p>
-                <p class="story-note">※香りの感じ方には個人差があります。</p>
+                <p>香水に手が伸びないのは、<strong>「香水=強い、華やかすぎる」というイメージ</strong>があるからかもしれません。</p>
+                <p>一方で、柔軟剤やボディソープの<strong>清潔感のある香りなら、毎日使っていても心地いい</strong>。そう感じる方は、多いのではないでしょうか。</p>
+                <p>ただ、せっかく香水を選ぶなら、<strong>清潔感だけでは、少し物足りない</strong>。<br>
+                近づいたときにふと感じる<strong>上品さや奥行き</strong>も、ほしい。</p>
+                <p>かといって、香水らしさを求めすぎると、<strong>日常ではまた、ためらってしまう</strong>。</p>
+                <p>COCOSTLIYAは、<strong>この「ちょうどいいところ」</strong>をねらって設計しました。<br>
+                <strong>日常になじむ清潔感</strong>を土台に、<strong>香水らしい上品さ・奥行き</strong>を重ねています。</p>
+                <p>目指したのは、<strong>「いつもの清潔感のある香りが好き」という感覚のまま、香水に踏み出せること</strong>。</p>
+                <p>そして、つけた本人が<strong>「いい香水を選んだ」と思える、日常の一本</strong>であること。</p>
+                <p class="story-note">※「柔軟剤のような清潔感」は、ブランドが目指す印象と、連想される雰囲気を表した表現です。香りの感じ方には個人差があります。</p>
               </div>
               <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-impression-detail">
                 <span class="story-toggle-label">続きを読む</span>
@@ -360,27 +361,25 @@ details[open]>.acc-body{max-height:800px}
             </div>
             <div class="fv-desc-cnt" data-story>
               <p class="fv-desc-title">どんな人・場面に向いている？</p>
-              <div class="story-summary is-clamped">
-                <ul class="story-list">
-                  <li>香水をつけてみたいけれど、強い香りは苦手な方</li>
-                  <li>仕事や学校の前に、身支度の一部として取り入れたい方</li>
-                  <li>近づいたときに、さりげなく印象を残したい方</li>
-                </ul>
+              <div class="story-summary">
+                <p><strong>身支度の最後に、ひと手間足したい日常の場面に。</strong><br>
+                仕事や学校の前、人に会う前など、自分の1日を想像しながら選べます。</p>
               </div>
               <div class="story-detail" id="fv-desc-scene-detail" hidden>
                 <p><strong>こんな方に</strong></p>
                 <ul class="story-list">
                   <li>香水に興味はあるけれど、日常で使うイメージがわかない方</li>
-                  <li>周りにどう思われるかが気になって、香水を避けてきた方</li>
+                  <li>周りの目が気になって、香水を避けてきた方</li>
                   <li>清潔感を大切にしながら、少し上品な印象も足したい方</li>
                 </ul>
                 <p><strong>こんな場面に</strong></p>
                 <ul class="story-list">
                   <li>仕事や学校へ行く前の身支度に</li>
                   <li>友人や大切な人と会う前に</li>
-                  <li>いつもの服に、少しだけ気分を足したい日に</li>
+                  <li>いつもの服に、少し気分を足したい日に</li>
                 </ul>
-                <p>量や付ける場所で香り方は変わります。まずは手首に1プッシュから、ご自身の感覚に合わせて調整してみてください。</p>
+                <p><strong>はじめての方は、まず手首に1プッシュから。</strong><br>
+                10〜20cmほど離してスプレーし、香り方を確かめながら量を調整してください。</p>
               </div>
               <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-scene-detail">
                 <span class="story-toggle-label">続きを読む</span>
@@ -401,28 +400,21 @@ details[open]>.acc-body{max-height:800px}
             </div>
             <div class="fv-desc-cnt" data-story>
               <p class="fv-desc-title">COCOSTLIYAの強み</p>
-              <div class="story-summary is-clamped">
-                <p><strong>COCOSTLIYAは、「清潔感」と「香水らしい上品さ」を両立させたくてつくった一本。</strong></p>
-                <ul class="story-list">
-                  <li>清潔感だけを優先すると、香りが平坦に感じられることがある</li>
-                  <li>香水らしさを優先すると、日常では使いにくいことがある</li>
-                </ul>
-                <p>その間をねらって、柑橘の明るさ、花のやわらかさ、ムスクとアンバーの奥行きを重ねました。<br>
-                日常の中で、自然に印象をよくするための香水です。</p>
+              <div class="story-summary">
+                <p><strong>清潔感と、香水らしい上品さ。その両方を目指して設計した一本です。</strong><br>
+                その鍵は、香りを「3つの層」で組み立てたことにあります。</p>
               </div>
               <div class="story-detail" id="fv-desc-product-story-detail" hidden>
-                <p><strong>COCOSTLIYAが目指したのは、「清潔感」と「上品さ」の両立です。</strong></p>
-                <p>日常で使う香りには、清潔感が欠かせません。<br>
-                一方で、清潔感だけを追うと、香水ならではの奥行きや上品さが物足りなく感じられることもあります。逆に、香水らしさを優先すると、学校や職場では使いにくくなってしまう。</p>
-                <p>COCOSTLIYAは、この両方を大切にするために、香りを3つの層で考えました。</p>
-                <p><strong>1. 始まりは、明るくて軽やかな柑橘</strong><br>
-                ベルガモットとマンダリン。第一印象を、重くせず爽やかにします。</p>
-                <p><strong>2. 中心は、やわらかな花とスパイス</strong><br>
-                ジャスミンとローズに、ほんの少しのスパイス。清潔感の中に、香水らしい表情を足します。</p>
-                <p><strong>3. 余韻は、あたたかさのあるベース</strong><br>
-                ムスクとアンバー、ウード。ふわりとした清潔な印象を保ちつつ、軽くなりすぎないよう奥行きを支えます。</p>
-                <p>そして、10mlアトマイザーと香水詰め替えキットが付属します。使う量を確かめながら、自分に合った香り方を見つけていただくためです。</p>
-                <p>「つけたい」と「気をつかう」の間にいる人が、日常の中で気負わず使える一本であること。それがCOCOSTLIYAの存在理由です。</p>
+                <p>清潔感だけを追うと、香水ならではの奥行きが物足りなく感じられることがあります。香水らしさだけを追うと、日常では使いにくくなります。</p>
+                <p>COCOSTLIYAは、その両立のために、時間とともに変わる香りを層で考えました。</p>
+                <p><strong>1. トップ｜ベルガモット、マンダリン</strong><br>
+                明るい柑橘が、第一印象を軽やかにします。</p>
+                <p><strong>2. ミドル｜ジャスミン、ローズ、スパイス</strong><br>
+                やわらかな花に、ほんの少しのスパイスを添え、香水らしい表情を加えます。</p>
+                <p><strong>3. ベース｜ムスク、アンバー、ウード</strong><br>
+                ムスクで清潔感のある余韻を、アンバーとウードで奥行きを支えます。</p>
+                <p>軽さだけで終わらないよう、余韻まで設計していることが、COCOSTLIYAの特徴です。</p>
+                <p class="story-note">※香りの構成は仕入先から提供された情報です。香りの感じ方には個人差があります。</p>
               </div>
               <button type="button" class="story-toggle" aria-expanded="false" aria-controls="fv-desc-product-story-detail">
                 <span class="story-toggle-label">続きを読む</span>
@@ -477,13 +469,19 @@ details[open]>.acc-body{max-height:800px}
                   <div class="plan-benefit-thumb">
                     <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
                   </div>
-                  <span class="plan-benefit-text">10mlアトマイザー</span>
+                  <div class="plan-benefit-info">
+                    <span class="plan-benefit-name">10mlアトマイザー</span>
+                    <span class="plan-benefit-desc">小分けして持ち歩けるから、外出先での付け直しにも</span>
+                  </div>
                 </div>
                 <div class="plan-benefit-item">
                   <div class="plan-benefit-thumb">
                     <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
                   </div>
-                  <span class="plan-benefit-text">香水詰め替えキット</span>
+                  <div class="plan-benefit-info">
+                    <span class="plan-benefit-name">香水詰め替えキット</span>
+                    <span class="plan-benefit-desc">好きな香りを、手持ちの容器に詰め替えて使えます</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -523,19 +521,28 @@ details[open]>.acc-body{max-height:800px}
                   <div class="plan-benefit-thumb">
                     <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/H409fecaf90ca4ecd99bda8abbcc106c5y.webp?v=1770291622" alt="10mlアトマイザー" loading="lazy" width="60" height="60">
                   </div>
-                  <span class="plan-benefit-text">10mlアトマイザー</span>
+                  <div class="plan-benefit-info">
+                    <span class="plan-benefit-name">10mlアトマイザー</span>
+                    <span class="plan-benefit-desc">小分けして持ち歩けるから、外出先での付け直しにも</span>
+                  </div>
                 </div>
                 <div class="plan-benefit-item">
                   <div class="plan-benefit-thumb">
                     <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/S2c587f7a8f934f5eb6c1e03135ccbfc9D_926c39b8-8fc5-4a60-ac3d-b906282acfe6.webp?v=1793763026" alt="香水詰め替えキット" loading="lazy" width="60" height="60">
                   </div>
-                  <span class="plan-benefit-text">香水詰め替えキット</span>
+                  <div class="plan-benefit-info">
+                    <span class="plan-benefit-name">香水詰め替えキット</span>
+                    <span class="plan-benefit-desc">好きな香りを、手持ちの容器に詰め替えて使えます</span>
+                  </div>
                 </div>
                 <div class="plan-benefit-item">
                   <div class="plan-benefit-thumb">
                     <img src="https://cdn.shopify.com/s/files/1/0957/4570/4304/files/image0675567.webp?v=1793845392" alt="専用ポーチ" loading="lazy" width="60" height="60">
                   </div>
-                  <span class="plan-benefit-text">専用ポーチ</span>
+                  <div class="plan-benefit-info">
+                    <span class="plan-benefit-name">専用ポーチ</span>
+                    <span class="plan-benefit-desc">アトマイザーなどをまとめて持ち運べます</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -678,38 +685,25 @@ details[open]>.acc-body{max-height:800px}
       <h2 class="sec-story-hd">なぜ、PURELAYERを作ったのか</h2>
 
       <div class="story-box" data-story>
-        <div class="story-summary is-clamped">
-          <p><strong>香水は、自分をよく見せるためのもの。</strong><br>
-          <strong>でも、日常ではつけにくいと感じる人がいます。</strong></p>
-          <ul class="story-list">
-            <li>香りが強すぎるのは嫌</li>
-            <li>学校や職場では使いにくい</li>
-            <li>周りにどう思われるか、気になる</li>
-          </ul>
-          <p>自分のためにつけた香りが、人を遠ざけてしまうかもしれない。この矛盾をなくしたくて、PURELAYERは生まれました。</p>
-          <p>目指すのは、普段の日常をもう少し上品にすること。<br>
-          <strong>日常に、さりげない気品を。</strong></p>
+        <div class="story-summary">
+          <p><strong>PURELAYERは、「香水を使いたいのに、使いにくい」をなくすために生まれました。</strong><br>
+          目指したのは、普段の日常をもっと上品にする香水です。</p>
         </div>
 
         <div class="story-detail" id="brand-story-detail" hidden>
-          <p><strong>香水を使いたいのに、日常では使いにくい。</strong></p>
-          <p>香水は本来、自分をより魅力的に見せたり、印象をよくしたりするためのものです。<br>
-          でも、香水に対してこんな気持ちを持つ人は少なくありません。</p>
+          <p>香水は本来、自分をより魅力的に見せ、印象をよくするためのものです。<br>
+          けれど、香りの強さや使う場面によっては、その目的とは逆の結果になることもあります。</p>
           <ul class="story-list">
-            <li>香水をつけたいけれど、香りが強すぎるのは嫌</li>
-            <li>学校や職場では、使いにくい</li>
-            <li>周囲に不快な思いをさせていないか心配</li>
-            <li>自分ではいい香りだと思っても、周りにどう思われるか気になる</li>
+            <li>香りが強すぎるのは嫌</li>
+            <li>学校や職場では使いにくい</li>
+            <li>周りにどう思われるか気になる</li>
           </ul>
-          <p><strong>印象をよくするためにつけた香水が、かえって人を遠ざけてしまうかもしれない。</strong><br>
-          香水には、そんな矛盾があります。</p>
-          <p>PURELAYERは、この矛盾をなくせる香水が必要だと考えて生まれたブランドです。</p>
-          <p>目指しているのは、特別な日のための香りではなく、<strong>普段の日常をもっと上品にする香り</strong>。<br>
-          たとえるなら、毎日使える、少し高級な柔軟剤のような存在です。ただし、柔軟剤やボディスプレーの香りをそのまま目指しているわけではありません。</p>
-          <p>日常に取り入れやすい清潔感と、香水らしい上品さ。<br>
-          その両方を大切にしながら、学校や職場、出かける前の身支度など、日常のいろいろな場面で使える香水をつくります。</p>
-          <p><strong>「香水をつけています」と主張するのではなく、近くにいるときに、ふといい香りがする。</strong><br>
-          そんなさりげない気品を、日常に。</p>
+          <p><strong>自分をよく見せるためにつけた香りが、かえって人を遠ざけてしまうかもしれない。</strong><br>
+          この矛盾をなくしたい、というのがPURELAYERの出発点です。</p>
+          <p>だから私たちがつくりたいのは、特別な日のためだけの香水ではありません。<br>
+          イメージするのは、毎日使える、少し高級な柔軟剤のような存在です。ただし、柔軟剤やボディスプレーの香りを目指しているわけではなく、<strong>日常に取り入れやすい清潔感と、香水らしい上品さ</strong>の両方を大切にしています。</p>
+          <p><strong>日常に、さりげない気品を。</strong><br>
+          それが、PURELAYERのブランドの考え方です。</p>
         </div>
 
         <button type="button" class="story-toggle" aria-expanded="false" aria-controls="brand-story-detail">
@@ -1233,54 +1227,23 @@ details[open]>.acc-body{max-height:800px}
   window.addEventListener('touchstart', ld3rd, { once: true, passive: true });
   setTimeout(ld3rd, 5000);
 
-  /* ===== Story 3-Line Clamp & Replace Toggle ===== */
-  function updateClampOverflow() {
-    document.querySelectorAll('[data-story]').forEach(function(box) {
-      var summary = box.querySelector('.story-summary');
-      var btn = box.querySelector('.story-toggle');
-      if (!summary || !btn) return;
-      var isOpen = btn.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        summary.classList.remove('has-overflow');
-        return;
-      }
-      summary.classList.add('is-clamped');
-      var hasOverflow = summary.scrollHeight > summary.clientHeight + 2;
-      summary.classList.toggle('has-overflow', hasOverflow);
-    });
-  }
-
+  /* ===== Story Append Toggle ===== */
   document.querySelectorAll('[data-story]').forEach(function(box) {
     var btn = box.querySelector('.story-toggle');
-    var summary = box.querySelector('.story-summary');
     var detail = box.querySelector('.story-detail');
     var label = box.querySelector('.story-toggle-label');
-    if (!btn || !summary || !detail) return;
+    if (!btn || !detail) return;
 
     btn.addEventListener('click', function() {
       var isOpen = btn.getAttribute('aria-expanded') === 'true';
       var nextOpen = !isOpen;
-
       btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-      summary.hidden = nextOpen;
       detail.hidden = !nextOpen;
-
-      if (!nextOpen) {
-        summary.classList.add('is-clamped');
-        var hasOverflow = summary.scrollHeight > summary.clientHeight + 2;
-        summary.classList.toggle('has-overflow', hasOverflow);
-      } else {
-        summary.classList.remove('has-overflow');
-      }
-
       if (label) {
         label.textContent = nextOpen ? '閉じる' : '続きを読む';
       }
     });
   });
-
-  updateClampOverflow();
-  window.addEventListener('resize', updateClampOverflow);
 
   /* ===== Dynamic Delivery Estimate (JST, Weekends Excluded) ===== */
   (function updateDeliveryEstimate() {
